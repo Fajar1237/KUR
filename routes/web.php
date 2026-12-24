@@ -1,13 +1,12 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DebiturController;
 use App\Http\Controllers\PengajuanKurController;
 use App\Http\Controllers\SkimKurController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return redirect()->route('debitur.index');
-});
+Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
 Route::resource('debitur', DebiturController::class)->except(['create', 'show']);
 Route::resource('skim-kur', SkimKurController::class)->except(['create', 'show']);
