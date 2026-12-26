@@ -4,6 +4,8 @@ namespace Database\Seeders;
 
 use App\Models\MstDebitur;
 use App\Models\MstSkimKur;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Database\Seeder;
 
 class KurSeeder extends Seeder
@@ -62,5 +64,22 @@ class KurSeeder extends Seeder
         foreach ($debiturs as $debitur) {
             MstDebitur::updateOrCreate(['id_debitur' => $debitur['id_debitur']], $debitur);
         }
+        User::updateOrCreate(
+            ['email' => 'admin@kur.test'],
+            [
+                'name'     => 'Analis KUR (Admin)',
+                'password' => Hash::make('password123'),
+                'role'     => 'admin',
+            ]
+        );
+
+        User::updateOrCreate(
+            ['email' => 'debitur@kur.test'],
+            [
+                'name'     => 'Debitur UMKM (User)',
+                'password' => Hash::make('password123'),
+                'role'     => 'user',
+            ]
+        );
     }
 }
